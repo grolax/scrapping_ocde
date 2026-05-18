@@ -1,6 +1,6 @@
-# 🤖 Scraping OCDE Chile — El Megazord de los Medios
+# El Megazord mediático sobre la OCDE - Scraping a medios de comunicación OCDE Chile
 
-Proyecto de scraping de noticias chilenas relacionadas con la OCDE, desde 2004 hasta 2026. Cada medio tiene su propio bot especializado — y cuando se ejecutan juntos, se ensamblan como un **Megazord**: múltiples piezas independientes que se combinan para formar un sistema de recolección unificado.
+Proyecto de scraping de noticias chilenas relacionadas con la OCDE, desde 2004 hasta 2026. Cada medio tiene su propio bot especializado  y cuando se ejecutan juntos, se ensamblan como un **Megazord**: múltiples piezas independientes que se combinan para formar un sistema de recolección unificado.
 
 ## ¿Cómo funciona?
 
