@@ -1,67 +1,67 @@
-# Bots de Medios Específicos - OCDE
+# 🤖 Scraping OCDE Chile — El Megazord de los Medios
 
-Proyecto de scraping y organización documental sobre noticias chilenas relacionadas con la OCDE.
+Proyecto de scraping de noticias chilenas relacionadas con la OCDE, desde 2004 hasta 2026. Cada medio tiene su propio bot especializado — y cuando se ejecutan juntos, se ensamblan como un **Megazord**: múltiples piezas independientes que se combinan para formar un sistema de recolección unificado.
 
-## Estructura actual
+## ¿Cómo funciona?
 
-```text
-bots_medios_v3/
-├── base_bot.py
-├── config.py
-├── run_all.py
-├── README.md
-├── AUDITORIA_ORGANIZACION.md
-├── emol/
-├── latercera/
-├── ciper/
-├── elmostrador/
-├── multimedio/
-└── venv/
+Cada bot es un módulo autónomo diseñado para el comportamiento específico de su medio. Todos comparten la misma estructura base (`base_bot.py`) y producen un CSV con el mismo formato estándar. Al final, sus datos se consolidan en un único dataset limpio.
+
+### Los bots que forman el Megazord
+
+**La Tercera** (`scrapers/latercera/`) — Consulta directamente la API interna de La Tercera para obtener artículos etiquetados con "ocde". Extrae título, autor, fecha y contenido desde el JSON de respuesta, sin necesidad de parsear HTML.
+
+**Emol** (`scrapers/emol/`) — Usa la API pública de búsqueda de El Mercurio Digital (`newsapi.ecn.cl`) para recorrer múltiples fuentes del grupo (Emol, El Mercurio, SoyChile, etc.). Detecta y marca artículos con paywall como `[Contenido bloqueado]`.
+
+**BioBío Chile** (`scrapers/biobio/`) — Consulta la API interna del buscador de BioBíoChile con paginación de hasta 100 resultados por request. Usa múltiples selectores CSS en cascada para adaptarse a distintos layouts del sitio.
+
+**El Mostrador** (`scrapers/elmostrador/`) — Recorre las páginas de resultados de búsqueda del sitio (77 páginas) y extrae los artículos con BeautifulSoup, parseando título, autor, fecha y cuerpo del texto.
+
+**CIPER** (`scrapers/ciper/`) — Scraper especializado para el sitio de periodismo investigativo. Navega la sección de búsqueda y extrae el contenido completo de cada artículo relevante.
+
+### Ensamblaje: correr todos los bots
+
+```bash
+cd scrapers
+python run_all.py
 ```
 
-## Criterio de organización
-
-- `emol/`: código, datos, backups, logs y pruebas que refieren a Emol.
-- `latercera/`: código, datos, backups, logs y pruebas que refieren a La Tercera.
-- `ciper/`: scraper y artefactos específicos de CIPER.
-- `elmostrador/`: scraper y salidas de El Mostrador.
-- `multimedio/`: scripts o datasets que mezclan varios medios.
-- raíz: archivos comunes a todo el proyecto.
-
-## Uso rápido
-
-### Ejecutar La Tercera
+O activar cada pieza del Megazord por separado:
 
 ```bash
 python run_all.py latercera
-```
-
-Archivos de salida:
-
-- `latercera/urls_latercera_ocde.txt`
-- `latercera/datos_latercera_ocde.csv`
-
-### Ejecutar Emol
-
-```bash
 python run_all.py emol
+python run_all.py biobio
+python run_all.py elmostrador
 ```
 
-Archivos de salida:
+## Estructura del proyecto
 
-- `emol/urls_emol_ocde.txt`
-- `emol/datos_emol_ocde.csv`
-
-### Ejecutar scripts directos por medio
-
-```bash
-python latercera/bot_latercera.py
-python latercera/extractor_latercera.py
-python emol/bot_emol.py
-python emol/extractor_emol.py
+```text
+scrapping_ocde/
+├── README.md
+├── requirements.txt
+├── scrapers/               ← los bots
+│   ├── base_bot.py
+│   ├── config.py
+│   ├── run_all.py
+│   ├── latercera/
+│   ├── emol/
+│   ├── biobio/
+│   ├── elmostrador/
+│   └── ciper/
+├── analysis/               ← scripts de análisis y gráficos
+│   ├── analisis_ocde.R
+│   ├── generar_graficos.py
+│   ├── limpiar_consolidado.py
+│   ├── presentacion_ocde.pptx
+│   └── graficos/
+└── data/
+    └── datos_ocde_limpio.csv
 ```
 
 ## Campos CSV estándar
+
+Todos los bots producen un CSV con los mismos campos:
 
 - `medio`
 - `url`
@@ -75,6 +75,6 @@ python emol/extractor_emol.py
 
 ## Notas
 
-- `AUDITORIA_ORGANIZACION.md` documenta los hallazgos de orden y trazabilidad.
-- `multimedio/ocde_chile_scraping_v2.csv` corresponde a una corrida legacy consolidada.
+- `AUDITORIA_ORGANIZACION.md` documenta los hallazgos de orden y trazabilidad del proyecto.
 - En `emol/`, el extractor puede incluir artículos abiertos y artículos con paywall marcados como `[Contenido bloqueado]`.
+- El dataset consolidado y limpio se encuentra en `data/datos_ocde_limpio.csv`.
